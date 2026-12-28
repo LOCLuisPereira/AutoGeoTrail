@@ -1,0 +1,23 @@
+{
+  "name": "autogeo",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "AutoGeo: desktop geo analysis for mountain routes (Tauri + Rust engine + MapLibre)",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit -p . && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit -p .",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2",
+    "maplibre-gl": "^5"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2",
+    "typescript": "^5",
+    "vite": "^7"
+  }
+}

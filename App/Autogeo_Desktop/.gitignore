@@ -1,0 +1,9 @@
+/target
+/node_modules
+/dist
+/.run
+/.cache
+/data
+/src-tauri/gen
+/src-tauri/target
+.DS_Store

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoGeo — Serra da Estrela</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M2 28 L12 10 L17 18 L21 12 L30 28Z' fill='%230f766e'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <header id="top">
+    <div class="brand">
+      <svg viewBox="0 0 32 32" width="26" height="26"><path d="M2 28 L12 9 L17 17 L21 11 L30 28Z" fill="#14b8a6"/><path d="M12 9 L14.6 14 L12 13 L9.6 13.6Z" fill="#fff"/></svg>
+      <span>AutoGeo</span><small id="area">Serra da Estrela</small>
+    </div>
+    <div class="search">
+      <input id="q" autocomplete="off" spellcheck="false" placeholder="Search places, peaks and routes  ( / )" />
+      <div id="qres"></div>
+    </div>
+    <div class="spacer"></div>
+    <span id="engine" title="Time the Rust engine took for the last request">engine –</span>
+  </header>
+
+  <nav id="rail">
+    <button data-tab="catalog" class="on" title="Catalogue (1)"><svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h10"/></svg><span>Routes</span></button>
+    <button data-tab="design" title="Route designer (2)"><svg viewBox="0 0 24 24"><circle cx="5" cy="18" r="2"/><circle cx="19" cy="6" r="2"/><path d="M7 17c6-1 4-9 10-10"/></svg><span>Design</span></button>
+    <button data-tab="analyse" title="Terrain analysis (3)"><svg viewBox="0 0 24 24"><path d="M2 20l7-12 4 6 3-4 6 10z"/></svg><span>Terrain</span></button>
+    <button data-tab="network" title="Path network (4)"><svg viewBox="0 0 24 24"><path d="M4 20c4-8 4-8 8-8s4-8 8-8M4 4l6 6M14 14l6 6"/></svg><span>Network</span></button>
+    <button data-tab="files" title="Files and saved routes (5)"><svg viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v5h5"/></svg><span>Files</span></button>
+    <div class="grow"></div>
+    <button data-tab="about" title="About and shortcuts (6)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7v.5"/></svg><span>Info</span></button>
+  </nav>
+
+  <aside id="panel">
+    <section class="tab on" id="tab-catalog"></section>
+    <section class="tab" id="tab-design"></section>
+    <section class="tab" id="tab-analyse"></section>
+    <section class="tab" id="tab-network"></section>
+    <section class="tab" id="tab-files"></section>
+    <section class="tab" id="tab-about"></section>
+  </aside>
+
+  <main id="mapwrap">
+    <div id="map"></div>
+    <button id="ptog" title="Hide side panel ( [ )">‹</button>
+    <div id="maptools"></div>
+    <div id="hint"></div>
+    <div id="legend"></div>
+    <div id="hovertip"></div>
+  </main>
+
+  <section id="drawer" class="empty">
+    <div class="dhead">
+      <button id="d-toggle" class="icon" title="Collapse profile (P)">▾</button>
+      <div class="dtitle"><b id="d-name">No route selected</b><span id="d-sub"></span></div>
+      <div id="d-chips"></div>
+      <div class="seg" id="d-mode"><button data-m="grade" class="on">Grade</button><button data-m="surface">Surface</button><button data-m="segments" hidden title="Colour by base segment (links in grey)">Segments</button></div>
+      <button id="d-edit" title="Open as an editable route in the designer">Edit</button>
+      <button id="d-gpx" title="Export GPX">GPX</button>
+      <button id="d-geojson" title="Export GeoJSON">GeoJSON</button>
+      <button id="d-close" class="icon" title="Clear (Esc)">✕</button>
+    </div>
+    <div class="dbody">
+      <div id="chart"><div id="ctip"></div></div>
+      <div id="d-side"></div>
+    </div>
+  </section>
+
+  <div id="toast"></div>
+  <div id="loading"><div class="spin"></div><div id="loading-msg">Starting the AutoGeo engine…</div></div>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

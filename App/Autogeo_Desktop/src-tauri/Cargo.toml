@@ -1,0 +1,21 @@
+[package]
+name = "autogeo"
+description = "AutoGeo desktop: geo analysis for trail running and mountain routes"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "autogeo_app"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+autogeo-core = { path = "../crates/autogeo-core" }
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true

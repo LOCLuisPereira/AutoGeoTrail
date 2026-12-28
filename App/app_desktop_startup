@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Start the AutoGeo desktop app (App/Autogeo_Desktop).
+#
+#   ./app_desktop_startup          desktop app with hot reload (tauri dev)
+#   ./app_desktop_startup -v       same, logging every engine request
+#   ./app_desktop_startup web      browser mode at http://localhost:5173
+#   ./app_desktop_startup serve    optimised browser app at http://127.0.0.1:7878
+#   ./app_desktop_startup stop     stop background processes the scripts started
+#
+# The first run installs what is missing (scripts/setup.sh) before starting.
+set -euo pipefail
+
+APP="$(cd "$(dirname "${BASH_SOURCE[0]}")/Autogeo_Desktop" && pwd)"
+cd "$APP"
+
+if [ ! -d node_modules ] || [ ! -f data/meta.json ] || [ ! -f data/dem.u16 ]; then
+  echo "==> first run: installing toolchain, npm packages and data pack"
+  scripts/setup.sh
+fi
+
+case "${1:-}" in
+  web)   shift; exec scripts/web.sh "$@" ;;
+  serve) shift; exec scripts/serve.sh "$@" ;;
+  stop)  exec scripts/stop.sh ;;
+  *)     exec scripts/dev.sh "$@" ;;
+esac

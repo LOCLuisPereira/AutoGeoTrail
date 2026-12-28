@@ -1,0 +1,10 @@
+[package]
+name = "autogeo-server"
+description = "Headless AutoGeo API server (same engine as the desktop app)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+autogeo-core = { path = "../autogeo-core" }
+tokio.workspace = true
