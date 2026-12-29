@@ -33,7 +33,14 @@ impl Srv {
 type St = State<Arc<Srv>>;
 
 fn err(code: StatusCode, msg: impl Into<String>) -> Response {
-    (code, Json(json!({"error": msg.into()}))).into_response()
+    let msg = msg.into();
+    // the area's OpenStreetMap data is loading (online.rs): 409 with the progress, the app retries
+    if let Some(p) = msg.strip_prefix(crate::online::LOADING) {
+        let progress: Value = serde_json::from_str(p).unwrap_or_default();
+        return (StatusCode::CONFLICT, Json(json!({"error": "loading the paths for this area", "loading": true, "progress": progress}))).into_response();
+    }
+    (code, Json(json!({"error": msg})))
+        .into_response()
 }
 
 fn raw_json(body: Vec<u8>) -> Response {
@@ -302,7 +309,7 @@ async fn world_h(State(s): St, Query(q): Query<BoxQ>) -> Response {
         if crate::online::in_pack(&pack, bb) {
             return Ok(json!({"in_pack": true}));
         }
-        let a = crate::online::ensure(&pack, bb)?;
+        let a = crate::online::app_for(&pack, bb)?;
         Ok(json!({"in_pack": false, "ways": a.g.ways.len(), "places": a.places.len(), "km": a.summary["by_class"], "ms": t0.elapsed().as_secs_f64() * 1000.0}))
     })
     .await;

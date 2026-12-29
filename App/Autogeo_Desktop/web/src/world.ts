@@ -3,7 +3,7 @@
 // and this draws them like the pack's network. Routing, Find the best, reach and the point
 // report use the same data on the engine side, so they work wherever you look.
 
-import { api } from './api';
+import { type WorldProgress, api } from './api';
 import { ctx } from './ctx';
 import { groundBounds, setData } from './map';
 import { $, esc } from './util';
@@ -42,7 +42,7 @@ async function check() {
   if (b[2] - b[0] > 0.75 || b[3] - b[1] > 0.75) { show('Zoom in to load the paths here', '', 2500); return; }
   if (busy) { again = true; return; }
   busy = true;
-  const t = setTimeout(() => show('<span class="spin sm"></span> Loading OpenStreetMap paths for this area…', 'busy'), 400);
+  const t = setTimeout(() => { if (pill().className !== 'busy') show('<span class="spin sm"></span> Loading OpenStreetMap paths for this area…', 'busy'); }, 400);
   try {
     const r = await api.world(b);
     clearTimeout(t);
@@ -65,6 +65,16 @@ export function initWorld() {
   const p = document.createElement('div');
   p.id = 'worldpill';
   $('#mapwrap').append(p);
+  // any request waiting for an area's paths (search, routing, Find the best, …) reports here
+  let done = 0;
+  window.addEventListener('autogeo:loading', e => {
+    const g = (e as CustomEvent<WorldProgress>).detail;
+    show(g.building
+      ? '<span class="spin sm"></span> Building the path network for this area…'
+      : `<span class="spin sm"></span> Loading OpenStreetMap paths: ${g.done} / ${g.total} areas`, 'busy');
+    clearTimeout(done);
+    done = window.setTimeout(() => { if (pill().className === 'busy') { hide(); check(); } }, 2500);
+  });
   ctx.map.on('moveend', () => { clearTimeout(timer); timer = window.setTimeout(check, 500); });
   check();
 }

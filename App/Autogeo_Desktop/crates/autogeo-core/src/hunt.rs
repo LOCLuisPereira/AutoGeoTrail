@@ -210,9 +210,11 @@ fn search(g: &Graph, s: u32, p: &Params, sc: &mut Scratch) -> Option<Cand> {
         }
         let d = sc.real[u];
         let gain = if p.down { e0 - g.ele[u] as f64 } else { g.ele[u] as f64 - e0 };
+        // no path climbs more than its length: that is broken elevation data, not a climb
+        let bogus = gain > d + 30.0;
         match p.kind {
             // only lines that pass through the area count
-            _ if !sc.inside[u] => {}
+            _ if !sc.inside[u] || bogus => {}
             Kind::Vertical => {
                 if gain >= target {
                     best = Some((-d, u as u32));

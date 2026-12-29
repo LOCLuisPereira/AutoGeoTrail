@@ -64,15 +64,28 @@ export interface Meta {
 
 export interface Relation { i: number; id: number; ref: string; name: string; network: string; colour: string; km: number; ways: number }
 
+/** progress of the OpenStreetMap paths loading for an area outside the data pack */
+export interface WorldProgress { done: number; total: number; building: boolean }
+
 async function req<T>(path: string, body?: unknown): Promise<T> {
-  const r = await fetch(url(path), body === undefined ? undefined : {
-    method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body),
-  });
-  const t = await r.text();
-  let j: any;
-  try { j = JSON.parse(t); } catch { throw new Error(`${r.status} ${t.slice(0, 120)}`); }
-  if (!r.ok) throw new Error(j?.error ?? `HTTP ${r.status}`);
-  return j as T;
+  const t0 = Date.now();
+  for (;;) {
+    const r = await fetch(url(path), body === undefined ? undefined : {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body),
+    });
+    const t = await r.text();
+    let j: any;
+    try { j = JSON.parse(t); } catch { throw new Error(`${r.status} ${t.slice(0, 120)}`); }
+    // outside the data pack the engine first loads the area's paths in the background
+    // (online.rs): show the progress, wait and ask again, instead of one long request
+    if (r.status === 409 && j?.loading && Date.now() - t0 < 10 * 60_000) {
+      window.dispatchEvent(new CustomEvent<WorldProgress>('autogeo:loading', { detail: j.progress }));
+      await new Promise(res => setTimeout(res, 1200));
+      continue;
+    }
+    if (!r.ok) throw new Error(j?.error ?? `HTTP ${r.status}`);
+    return j as T;
+  }
 }
 
 export const api = {

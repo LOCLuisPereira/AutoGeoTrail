@@ -216,11 +216,18 @@ pub fn fetch(tiles: &[(u32, i64, i64)]) -> usize {
         st.failed.retain(|_, t| now.duration_since(*t) < RETRY_AFTER);
         tiles.iter().copied().filter(|&(z, x, y)| !tile_path(z, x, y).exists() && !st.failed.contains_key(&(x, y, z))).take(MAX_FETCH).collect()
     };
+    if todo.len() > 80 {
+        // big batches in parts, so one slow part cannot time the rest out
+        return todo.chunks(80).map(fetch).sum();
+    }
+    let todo: Vec<(u32, i64, i64)> = {
+        todo
+    };
     if todo.is_empty() {
         return 0;
     }
     let mut cmd = Command::new("curl");
-    cmd.args(["-sfL", "--retry", "2", "--max-time", "40", "--parallel", "--parallel-max", "12", "--create-dirs", "-A", "autogeo-dem/1.0"]);
+    cmd.args(["-sfL", "--retry", "3", "--connect-timeout", "10", "--max-time", "60", "--parallel", "--parallel-max", "12", "--create-dirs", "-A", "autogeo-dem/1.0"]);
     let tmp: Vec<(PathBuf, PathBuf)> = todo
         .iter()
         .map(|&(z, x, y)| {

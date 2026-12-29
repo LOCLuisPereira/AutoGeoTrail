@@ -343,10 +343,39 @@ impl Graph {
             ((y / 256.0) as i64, (x / 256.0) as i64)
         };
         order.sort_by_cached_key(|&i| key(i));
-        let mut ele = vec![0f32; n];
+        let mut ele = vec![f32::NAN; n];
         for i in order {
-            let v = dem.ele(lat[i as usize], lon[i as usize]);
-            ele[i as usize] = if v.is_nan() { 0.0 } else { v };
+            ele[i as usize] = dem.ele(lat[i as usize], lon[i as usize]);
+        }
+        // nodes with no elevation (a tile that could not be downloaded): the mean of their
+        // neighbours, spreading inwards, never 0 m (that made fake 1000 m climbs)
+        for _ in 0..200 {
+            let mut changed = false;
+            for u in 0..n {
+                if !ele[u].is_nan() {
+                    continue;
+                }
+                let (mut s, mut k) = (0.0f32, 0);
+                for e in off[u] as usize..off[u + 1] as usize {
+                    let v = ele[to[e] as usize];
+                    if !v.is_nan() {
+                        s += v;
+                        k += 1;
+                    }
+                }
+                if k > 0 {
+                    ele[u] = s / k as f32;
+                    changed = true;
+                }
+            }
+            if !changed {
+                break;
+            }
+        }
+        for v in ele.iter_mut() {
+            if v.is_nan() {
+                *v = 0.0;
+            }
         }
         let (mut s, mut w, mut no, mut ea) = (90.0f64, 180.0f64, -90.0f64, -180.0f64);
         if n == 0 {

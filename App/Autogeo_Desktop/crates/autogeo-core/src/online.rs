@@ -6,6 +6,11 @@
 //!
 //! One world App is kept: the cells of the latest area plus the most recent others (up to
 //! `KEEP` cells), rebuilt when a request needs cells it does not have.
+//!
+//! Loading runs as a background job: a request for an area that is not ready yet gets a
+//! `LOADING:` error right away (HTTP 409 with the progress, see api.rs) and the app retries
+//! once the job is done. A first visit can take a minute (Overpass), longer than a web view
+//! waits for one request.
 
 use crate::App;
 use serde_json::Value;
@@ -18,7 +23,7 @@ use std::time::{Duration, Instant};
 /// cell size in degrees
 pub const CELL: f64 = 0.1;
 /// most cells one request may need (≈ 0.8° × 0.8°)
-pub const MAX_CELLS: usize = 64;
+pub const MAX_CELLS: usize = 100;
 /// most cells kept in the world App
 const KEEP: usize = 100;
 const ENDPOINTS: [&str; 3] = [
@@ -33,11 +38,32 @@ const RETRY_AFTER: Duration = Duration::from_secs(90);
 type Cell = (i64, i64);
 
 #[derive(Default)]
+struct Job {
+    running: bool,
+    /// cells the job loads
+    cells: Vec<Cell>,
+    /// cells downloaded so far / to download
+    done: usize,
+    total: usize,
+    building: bool,
+    /// the last job failed for these cells
+    error: Option<String>,
+}
+
+#[derive(Default)]
 struct World {
     /// cells in the current world App, most recent last
     cells: Vec<Cell>,
     app: Option<Arc<App>>,
     failed: HashMap<Cell, Instant>,
+    job: Job,
+}
+
+/// prefix of the error a request gets while its area is loading (api.rs answers 409)
+pub const LOADING: &str = "LOADING:";
+
+fn progress(j: &Job) -> String {
+    format!("{LOADING}{}", serde_json::json!({"done": j.done, "total": j.total, "building": j.building}))
 }
 
 fn world() -> &'static Mutex<World> {
@@ -77,12 +103,51 @@ pub fn in_pack(pack: &App, b: [f64; 4]) -> bool {
     la > g[0] + 0.01 && la < g[2] - 0.01 && lo > g[1] + 0.01 && lo < g[3] - 0.01
 }
 
-/// The App for an area: the data pack, or the world App (downloading what is missing).
+/// The App for an area: the data pack, or the world App. When the area is not loaded yet
+/// this starts loading it in the background and returns a `LOADING:` error with the progress.
 pub fn app_for(pack: &Arc<App>, b: [f64; 4]) -> Result<Arc<App>, String> {
     if in_pack(pack, b) {
         return Ok(pack.clone());
     }
-    ensure(pack, b)
+    let need = cells_of(b);
+    if need.len() > MAX_CELLS {
+        return Err(too_big());
+    }
+    let mut w = world().lock().unwrap_or_else(|e| e.into_inner());
+    if let Some(a) = &w.app {
+        if need.iter().all(|c| w.cells.contains(c)) {
+            return Ok(a.clone());
+        }
+    }
+    if w.job.running {
+        // the running job may already cover this area; if not, the next try starts one
+        return Err(progress(&w.job));
+    }
+    if let Some(e) = w.job.error.take() {
+        if need.iter().all(|c| w.job.cells.contains(c)) {
+            return Err(e); // reported once; the next request tries again
+        }
+    }
+    w.job = Job { running: true, cells: need.clone(), total: need.len(), ..Default::default() };
+    let p = progress(&w.job);
+    drop(w);
+    let pack = pack.clone();
+    std::thread::spawn(move || {
+        let r = ensure(&pack, b);
+        let mut w = world().lock().unwrap_or_else(|e| e.into_inner());
+        w.job.running = false;
+        w.job.building = false;
+        w.job.error = r.err();
+    });
+    Err(p)
+}
+
+fn too_big() -> String {
+    "zoom in: paths are loaded for areas up to about 100 × 75 km at a time".into()
+}
+
+fn set_job(f: impl FnOnce(&mut Job)) {
+    f(&mut world().lock().unwrap_or_else(|e| e.into_inner()).job);
 }
 
 /// the App for a point
@@ -108,7 +173,12 @@ fn fetch_cell(c: Cell) -> Result<(), String> {
     std::fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
     let part = cell_path(c).with_extension("part");
     let mut last = String::new();
-    for ep in ENDPOINTS {
+    // Overpass is shared: on 429 / 504 (busy) wait and try the next server, a few rounds
+    for attempt in 0..6 {
+        let ep = ENDPOINTS[attempt % ENDPOINTS.len()];
+        if attempt >= ENDPOINTS.len() {
+            std::thread::sleep(Duration::from_secs(4 * attempt as u64));
+        }
         let out = Command::new("curl")
             .args(["-sS", "--max-time", "150", "-A", "autogeo/1.0", "--data-urlencode"])
             .arg(format!("data={q}"))
@@ -137,7 +207,7 @@ fn fetch_cell(c: Cell) -> Result<(), String> {
 pub fn ensure(pack: &Arc<App>, b: [f64; 4]) -> Result<Arc<App>, String> {
     let need = cells_of(b);
     if need.len() > MAX_CELLS {
-        return Err(format!("zoom in: paths are loaded for areas up to about {} × {} km at a time", (MAX_CELLS as f64).sqrt() as u32 * 11, (MAX_CELLS as f64).sqrt() as u32 * 8));
+        return Err(too_big());
     }
     {
         let w = world().lock().unwrap_or_else(|e| e.into_inner());
@@ -162,15 +232,23 @@ pub fn ensure(pack: &Arc<App>, b: [f64; 4]) -> Result<Arc<App>, String> {
         let w = world().lock().unwrap_or_else(|e| e.into_inner());
         need.iter().copied().filter(|&c| !cell_path(c).exists() && w.failed.get(&c).is_none_or(|t| t.elapsed() > RETRY_AFTER)).collect()
     };
+    let present = need.len() - missing.len();
+    set_job(|j| {
+        j.done = present;
+        j.total = need.len();
+    });
     let errors: Vec<(Cell, String)> = missing
         .chunks(2)
         .flat_map(|pair| {
-            std::thread::scope(|s| {
+            let r = std::thread::scope(|s| {
                 let hs: Vec<_> = pair.iter().map(|&c| s.spawn(move || (c, fetch_cell(c)))).collect();
                 hs.into_iter().filter_map(|h| h.join().ok()).filter_map(|(c, r)| r.err().map(|e| (c, e))).collect::<Vec<_>>()
-            })
+            });
+            set_job(|j| j.done += pair.len());
+            r
         })
         .collect();
+    set_job(|j| j.building = true);
     {
         let mut w = world().lock().unwrap_or_else(|e| e.into_inner());
         for (c, _) in &errors {
@@ -212,7 +290,7 @@ pub fn ensure(pack: &Arc<App>, b: [f64; 4]) -> Result<Arc<App>, String> {
     let pts: Vec<(f64, f64)> = els
         .iter()
         .filter(|e| e["type"] == "way")
-        .flat_map(|e| e["geometry"].as_array().into_iter().flatten().step_by(8))
+        .flat_map(|e| e["geometry"].as_array().into_iter().flatten())
         .filter_map(|p| Some((p["lat"].as_f64()?, p["lon"].as_f64()?)))
         .collect();
     for _ in 0..8 {
