@@ -1,7 +1,7 @@
 ---
 title: Supplements Stack
 type: concept
-sources: ["[[How To Get Faster - 9 Lessons from Pro Road Running]]", "[[How To Improve Fatigue Resistance]]", "[[Ways That I've Been Wrong]]", "[[A Day in the Life - Pro Runner Workouts, Coaching, and Chaos]]", "[[Comeback Ep3 - Building Power]]"]
+sources: ["[[How To Get Faster - 9 Lessons from Pro Road Running]]", "[[How To Improve Fatigue Resistance]]", "[[Ways That I've Been Wrong]]", "[[A Day in the Life - Pro Runner Workouts, Coaching, and Chaos]]", "[[Comeback Ep3 - Building Power]]", "[[Let's Shock The World - Take 2]]", "[[Let's Shock The World]]"]
 tags: [concept, supplements, fueling, critical-thinking]
 keywords: [sodium bicarbonate, bicarb, Nomio, broccoli sprouts, isothiocyanates, Nrf2, black currant, CurraNZ, ketones, lactate gels, creatine, caffeine, iron, vitamin D, omega-3]
 aliases: [Supplements, Bicarb]
@@ -33,5 +33,10 @@ summary: "What Roche and his pros use, ranked by his own confidence: carbs >>> b
 > - **Maybe** trial bicarb before 1–2 key workouts in training, with a proper system. Log the GI response.
 > - Skip ketones and lactate gels for now. Revisit in 12 months.
 
+## Healing stack (Dec 2025, plantar fascia tear)
+From [[Let's Shock The World - Take 2]]: **Nomio** (lactate, a bicarb substitute when not doing intense work), **CoQ10**, a **probiotic** strain from marathoners, **collagen 15 g/day**, **glutamine**, **vitamin D 5,000 IU** in winter, a **multivitamin** (watch the iron), **omega-3 + turmeric**, **tart cherry** post-exercise, **ketones** post-exercise (2–3×/week, "jury's out"), whey protein, and a sleep shot.
+> [!note] Pre-workout ritual on big days
+> **Bicarb ~2 h before**, 1–2 × 100 mg **caffeine** gels, sodium drink ([[Let's Shock The World]], [[Trial by Miles - 6 x 1 Mile]]).
+
 ## Related
-[[Fuel the Work]] · [[Ways That I've Been Wrong]] · [[How To Get Faster - 9 Lessons from Pro Road Running]]
+[[Fuel the Work]] · [[Ways That I've Been Wrong]] · [[How To Get Faster - 9 Lessons from Pro Road Running]] · [[Let's Shock The World - Take 2]]

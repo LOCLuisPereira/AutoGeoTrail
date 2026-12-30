@@ -68,3 +68,8 @@ The `Routes/` folder of this repo has elevation profiles for the Gardunha and Es
 See [[How To Create A Threshold Beast]] for the physiology (lactate shuttling, utilisation, muscular endurance), and [[Less Impact, More Adaptation]] for where it fits in a week.
 
 #status/to-try
+
+## More examples
+- **Megan's 12 × 5 min @ 8%** (~8 mph, 2 min jog, HR high 150s → 176). Peak ~60 min of work. 80% of her postpartum workouts were uphill → [[The Hardest Workout We Ever Do - UTT feat. Megan]]
+- **15% high-Z2** running before Leadville ([[Nothing To Lose - Leadville 100 Course Record]]), and **10–15 min at 20%** as a cooldown after runs ([[Let's Shock The World]]).
+- Hill-ladder version outdoors: [[Hill Beast]].

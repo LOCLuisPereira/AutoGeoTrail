@@ -1,7 +1,7 @@
 ---
 title: Fuel the Work
 type: concept
-sources: ["[[Very High Mileage Isn't The Only Way]]", "[[How To Get Faster - 9 Lessons from Pro Road Running]]", "[[How To Improve Fatigue Resistance]]", "[[Ways That I've Been Wrong]]"]
+sources: ["[[Very High Mileage Isn't The Only Way]]", "[[How To Get Faster - 9 Lessons from Pro Road Running]]", "[[How To Improve Fatigue Resistance]]", "[[Ways That I've Been Wrong]]", "[[The 8 Rules For High Carb Fueling]]", "[[World Record Marathon Fueling Data]]", "[[Breakable - Western States 100]]", "[[Nothing To Lose - Leadville 100 Course Record]]", "[[The Route That Makes Champions]]"]
 see-also: https://www.letsrun.com/news/2026/11/david-roche-says-american-runners-train-too-hard-and-dont-fuel-enough-plus-his-secrets-to-jessica-mcclains-runner-up-finish-in-nyc/
 tags: [concept, fueling, physiology/adaptation, longevity]
 keywords: [carbohydrate, substrate availability, energy availability, gels, adaptation]
@@ -46,5 +46,23 @@ summary: "Adaptation needs raw materials. Much of what looks like a 'mileage lim
 > - Eat carbs + protein + electrolytes soon after hard days.
 > - When fatigue builds up, check **food** before blaming **volume**.
 
+## From the older archive (2024–2026 videos)
+> [!data] The carb funnel ([[The 8 Rules For High Carb Fueling]])
+> | Situation | g/h |
+> |---|---|
+> | Easy < 1 h | 0 (eat before and after) |
+> | Easy 1–2 h | 40–60. **Always for women and anyone with RED-S/ED history** |
+> | Easy > 2 h | 60–75 |
+> | Moderate ≥ 90 min / long | **75–90+** ("where high carb starts") |
+> | Hard < 90 min | ~60 (brain effect) |
+> | Experienced, racing | 120–150, scaled down as effort falls |
+
+> [!insight] Lessons from the race films
+> - **Cutting carbs starts the mental slide**: Western States 2025 ([[Breakable - Western States 100]]). "Under no circumstances am I allowed to back off fueling" → Leadville record at ~150 g/h, **gel every 20 min** ([[Nothing To Lose - Leadville 100 Course Record]]).
+> - **When scared, take more gels.** Late cramps were fixed with **3 gels**, not salt ([[Full Circle - Javelina 100 Mile]]).
+> - High carb on hard days → **less creatine kinase and lower RPE the next day**: compound adaptation ([[The Route That Makes Champions]]).
+> - 2026 marathons: Sawe ~115–127 g/h, Hicks 154 g/h, Archer +economy at 120 vs 60 g/h ([[World Record Marathon Fueling Data]]).
+> - **Gut training** is a skill: drink a lot mid-workout, the slurp method, the burp method ([[Let's Shock The World]]).
+
 ## Related
-[[Aerobic Adaptive Capacity]] · [[Less Impact, More Adaptation]]
+[[Aerobic Adaptive Capacity]] · [[Less Impact, More Adaptation]] · [[The 8 Rules For High Carb Fueling]] · [[World Record Marathon Fueling Data]]

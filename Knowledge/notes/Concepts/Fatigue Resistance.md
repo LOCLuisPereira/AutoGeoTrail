@@ -1,7 +1,7 @@
 ---
 title: Fatigue Resistance
 type: concept
-sources: ["[[How To Improve Fatigue Resistance]]", "[[The Best Workout for Speed and Running Economy]]", "[[How To Get Faster - 9 Lessons from Pro Road Running]]", "[[The Workout That Makes Aerobic Monsters]]"]
+sources: ["[[How To Improve Fatigue Resistance]]", "[[The Best Workout for Speed and Running Economy]]", "[[How To Get Faster - 9 Lessons from Pro Road Running]]", "[[The Workout That Makes Aerobic Monsters]]", "[[Just Say No To Rhabdo Workouts]]", "[[The Route That Makes Champions]]", "[[Racing vs History - Gold Hill Loop FKT]]", "[[Three-Minute Mountain Legs]]"]
 tags: [concept, fatigue-resistance, physiology/nervous-system, ultra, training/long-run]
 keywords: [durability, physiological resilience, central fatigue, peripheral fatigue, carb oxidation after fat oxidation, downhills, step-ups, duty factor, 90/10]
 aliases: [Durability, Physiological resilience]
@@ -47,5 +47,12 @@ summary: "How much of your fresh ability you keep after hours of work. Partly ge
 - Durability in cyclists tracks **carb oxidation after fat oxidation**.
 - **Duty factor** predicted the drop-off in a 216-min test.
 
+## From the older archive (2024–2026 videos)
+> [!insight] Descending and late-run stimuli
+> - **Steep, fast descents** are "the ultimate cheat code": eccentric damage + **repeated bout effect** → stronger fibres and nerve endings. Soreness 5 → 3 → 0 days over three weekly sessions. "Descending is the gateway to fatigue resistance for climbing." → [[Steep Downhill Repeats]] · [[Just Say No To Rhabdo Workouts]]
+> - **Hard finishes when tired**: 5 × 30 s steep hills at mile 20 ([[The Route That Makes Champions]]), a fast last loop of a 50K ([[Big Carbs for Big Dreams - High Carb 50k]]), 4 × 200 after 20 × 400 ([[Track Workouts For Trail Runners - 20 x 400m]]).
+> - **Threshold fatigue resistance**: separation happens at **minutes 40–50 of a 1-h climb** ([[Racing vs History - Gold Hill Loop FKT]]).
+> - **Strength snacks**: rear lunges + step-ups 3–4×/week ([[Three-Minute Mountain Legs]]).
+
 ## Related
-[[How To Improve Fatigue Resistance]] · [[Less Impact, More Adaptation]] · [[Roche Principles Cheat Sheet]]
+[[How To Improve Fatigue Resistance]] · [[Less Impact, More Adaptation]] · [[Roche Principles Cheat Sheet]] · [[Steep Downhill Repeats]] · [[Just Say No To Rhabdo Workouts]]

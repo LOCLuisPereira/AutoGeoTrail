@@ -1,7 +1,7 @@
 ---
 title: Raise the Ceiling
 type: concept
-sources: ["[[Very High Mileage Isn't The Only Way]]", "[[How To Create A Threshold Beast]]"]
+sources: ["[[Very High Mileage Isn't The Only Way]]", "[[How To Create A Threshold Beast]]", "[[Track Workouts For Trail Runners - 20 x 400m]]", "[[Trial by Miles - 6 x 1 Mile]]", "[[How To Run Strides]]"]
 tags: [concept, training/speed, injury-prevention, training/downhill]
 keywords: [top-end speed, strides, hill strides, eccentric strength, downhills, mechanical resilience, running economy]
 aliases: [Top-end speed, High ceiling, Mechanical resilience]
@@ -35,5 +35,12 @@ summary: "If you run lower mileage, your mechanics need another source of armour
 - Short, fast work improves economy **at 60% VO2max** too, via **slow-twitch** fibres ([[The Best Workout for Speed and Running Economy]]).
 - The full stride recipe is in [[Hill Strides]]. Strength options are in [[Strength for Runners]].
 
+## From the older archive
+> [!insight] "The floor is a percentage of the ceiling"
+> - Late in a 100-miler, the runner with the **higher top-end economy** has the higher floor, provided they fuel enough to use it ([[Track Workouts For Trail Runners - 20 x 400m]]).
+> - "What we thought were **age-based limitations** are **power-based limitations**." Keep strides and speed from your 20s onward, and threshold pace holds up with age.
+> - Bet for Western States: "whoever lines up with the **best mile PR** has the best shot" ([[Let's Shock The World]]).
+> - Sessions: **20 × 400 + 4 × 200** · **6 × 1 mi progression** ([[Trial by Miles - 6 x 1 Mile]]) · flat strides with four form cues ([[How To Run Strides]]).
+
 ## Related
-[[Very High Mileage Isn't The Only Way]] · [[Hill Strides]] · [[Uphill Treadmill Threshold]] · [[Fatigue Resistance]] · [[Less Impact, More Adaptation]]
+[[Very High Mileage Isn't The Only Way]] · [[Hill Strides]] · [[Uphill Treadmill Threshold]] · [[Fatigue Resistance]] · [[Less Impact, More Adaptation]] · [[Track Workouts For Trail Runners - 20 x 400m]]

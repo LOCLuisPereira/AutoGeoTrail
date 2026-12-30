@@ -28,6 +28,30 @@ summary: "The training and trail knowledge behind AutoGeoTrail: video notes, con
 - [[The Comeback (series)]]: surgery to running in 5 episodes #series/the-comeback
 - [[A Day in the Life - Pro Runner Workouts, Coaching, and Chaos]]: the system in a day
 - [[Increase VO2 Max and Blood Volume - Heat Training]]: passive heat #heat
+- [[World Record Marathon Fueling Data]]: sub-2 on 115–150 g/h #fueling/high-carb
+- [[Just Say No To Rhabdo Workouts]]: steep descents as a cheat code #training/downhill
+- [[The 8 Rules For High Carb Fueling]]: the carb funnel #fueling
+- [[The Hardest Workout We Ever Do - UTT feat. Megan]]: 12 × 5 min @ 8% #workout/threshold
+- [[Let's Shock The World - Take 2]]: plantar fascia tear, healing stack
+- [[Don't Try This At Home - 20 Miles in a Heat Suit]]: extreme active heat #heat
+- [[Quad Rock 50 Mile Course Record]]: dress rehearsal, 140–160 g/h
+- [[Big Carbs for Big Dreams - High Carb 50k]]: eat by the clock, drink by feel
+- [[Track Workouts For Trail Runners - 20 x 400m]]: floor = % of ceiling #workout/track
+- [[Big Alta 50k DNF]]: don't cover surges
+- [[Racing vs History - Gold Hill Loop FKT]]: 1-hour climb FKT
+- [[The Workout That Wins Races]]: Hill Beast, granny gear #workout/hills
+- [[Into The Pain Cave - Hard Hill Intervals]]: speed block → power block
+- [[The Route That Makes Champions]]: Gold Hill long run, repeated bout effect
+- [[Trial by Miles - 6 x 1 Mile]]: supercompensation session
+- [[Let's Shock The World]]: season premiere, gut training
+
+### Documentaries and race films
+- [[Roche Race Films (series)]]: the whole 2024–2026 arc in one table
+- [[Closing the Loop - An Ultra Heart Journey]]: Megan's heart story
+- [[Full Circle - Javelina 100 Mile]] · [[Nothing To Lose - Leadville 100 Course Record]] · [[Breakable - Western States 100]] · [[Unthinkable - Road to Western States]] · [[The Crash]]
+
+### Strength and drills (short how-tos)
+- [[Three-Minute Mountain Legs]] · [[Eight-Minute Speed Legs]] · [[Ultra Legs - Strength Routine for Ultrarunners]] · [[The Core Snack]] · [[Two-Minute Band Routine for Strong Hips]] · [[How To Run Strides]] · [[How To Do Power Hill Strides]]
 
 ### Concepts
 - [[Aerobic Adaptive Capacity]]: dose vs response, and the adaptation bucket
@@ -44,6 +68,9 @@ summary: "The training and trail knowledge behind AutoGeoTrail: video notes, con
 - [[Hill Strides]]: 4–6 × 20 s @ 90%, forever
 - [[Uphill Treadmill Z2]]: LT1 on the incline
 - [[Uphill Treadmill Threshold]]: recipe, grade table and an 8-week ladder
+- [[Steep Downhill Repeats]]: "Just Say No To Rhabdo", weeks −4 to −2
+- [[Hill Beast]]: 10-8-6-4-2-1 min uphill ladder
+- [[Roche Strength Routines]]: every routine on one page
 
 ### Syntheses
 - [[Roche Principles Cheat Sheet]]
@@ -51,6 +78,7 @@ summary: "The training and trail knowledge behind AutoGeoTrail: video notes, con
 
 ### People
 - [[David Roche]]
+- [[Megan Roche]]
 
 ## Conventions
 | Folder | What goes there | Tag |

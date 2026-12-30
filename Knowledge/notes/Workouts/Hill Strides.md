@@ -46,5 +46,9 @@ summary: "4–6 × 20 s uphill at ~90% (mile to 800 m effort) in the second half
 | Ultra block | Keep 2×/week + long-run finishers |
 | Race-specific (road/track) | Add flat 5 × 20 s after 1 workout/week |
 
+## Older how-to videos
+- [[How To Do Power Hill Strides]]: 6–8%, 4–8 reps, bound-start, "like a statue".
+- [[How To Run Strides]]: flat strides 4–8 × 15–30 s. Ease in, run tall, arms high and tight, knee drive.
+
 ## Related
-[[Raise the Ceiling]] · [[The Best Workout for Speed and Running Economy]] · [[How To Get Faster - 9 Lessons from Pro Road Running]] · [[Fatigue Resistance]]
+[[Raise the Ceiling]] · [[The Best Workout for Speed and Running Economy]] · [[How To Get Faster - 9 Lessons from Pro Road Running]] · [[Fatigue Resistance]] · [[How To Do Power Hill Strides]] · [[How To Run Strides]]
